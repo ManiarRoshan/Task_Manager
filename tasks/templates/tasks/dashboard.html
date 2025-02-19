@@ -1,0 +1,66 @@
+{% extends "tasks/base.html" %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Welcome and Add Task Button -->
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h2 class="mb-0">Welcome, {{ user.username }}!</h2>
+                        <div>
+                            <a href="{% url 'add_task' %}" class="btn btn-primary">
+                                <i class="fas fa-plus"></i> Add New Task
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Task Overview -->
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-body">
+                    <h4>Task Overview</h4>
+                    <p>Total Tasks: {{ total_tasks }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- All Tasks List -->
+    <div class="row">
+        {% for task in tasks %}
+        <div class="col-md-4 mb-4">
+            <div class="card task-card priority-{{ task.priority|lower }}">
+                <div class="card-body">
+                    <h5 class="card-title">{{ task.title }}</h5>
+                    <p class="card-text">{{ task.description }}</p>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="badge bg-{% if task.status == 'Completed' %}success{% elif task.status == 'Progress' %}info{% else %}warning{% endif %}">
+                            {{ task.status }}
+                        </span>
+                        <span class="badge bg-{% if task.priority == 'High' %}danger{% elif task.priority == 'Medium' %}warning{% else %}success{% endif %}">
+                            {{ task.priority }}
+                        </span>
+                    </div>
+                    <small class="text-muted">
+                        <i class="fas fa-calendar"></i> Due: {{ task.due_date|date:"M d, Y" }}
+                    </small>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info">
+                No tasks found. Click "Add New Task" to create your first task!
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
