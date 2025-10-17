@@ -5,7 +5,7 @@ from django.contrib.auth.models import User
 
 class Task(models.Model):
     PRIORITY_CHOICES = [
-        ('high', 'High'),
+        ('high', 'High'), 
         ('medium', 'Medium'),
         ('low', 'Low'),
     ]
